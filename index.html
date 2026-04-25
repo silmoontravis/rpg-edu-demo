@@ -4,83 +4,181 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RPG 語言學習平台</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/lucide-static@0.460.0/font/lucide.css" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Noto Sans TC',sans-serif;background:#0f0f1a;color:#e0e0e0;min-height:100vh}
+body{font-family:'Noto Sans TC',sans-serif;background:#1b2838;color:#c6d4df;min-height:100vh}
 
-/* Header */
-.header{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;background:rgba(15,15,26,0.95);border-bottom:1px solid #2a2a3a;position:fixed;top:0;left:0;right:0;z-index:100;backdrop-filter:blur(10px)}
-.header .logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#7c6ff7}
-.header .logo i{font-size:24px}
+/* Header - Steam style */
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;background:#171a21;border-bottom:1px solid #2a3f5f;position:fixed;top:0;left:0;right:0;z-index:100}
+.header .logo{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;color:#67c1f5}
+.header .logo i{font-size:22px}
+.header .nav-links{display:flex;gap:20px;align-items:center}
+.header .nav-link{color:#b8b6b4;font-size:13px;cursor:pointer;text-decoration:none;transition:color 0.2s;background:none;border:none;font-family:inherit}
+.header .nav-link:hover{color:#fff}
+.header .nav-link.active{color:#fff}
 .header .user-info{display:flex;align-items:center;gap:12px}
-.header .user-badge{padding:4px 12px;border-radius:12px;font-size:12px;font-weight:600}
-.badge-free{background:rgba(100,100,100,0.3);color:#aaa}
-.badge-premium{background:rgba(124,111,247,0.2);color:#7c6ff7}
-.header .user-name{font-size:14px;color:#ccc}
-.btn-logout{background:none;border:1px solid #444;color:#aaa;padding:6px 14px;border-radius:8px;font-size:13px;cursor:pointer;transition:all 0.2s}
-.btn-logout:hover{border-color:#7c6ff7;color:#7c6ff7}
+.header .user-badge{padding:3px 10px;border-radius:3px;font-size:11px;font-weight:600}
+.badge-free{background:#4a4a4a;color:#aaa}
+.badge-premium{background:rgba(103,193,245,0.2);color:#67c1f5}
+.header .user-name{font-size:13px;color:#b8b6b4}
+.btn-header{background:none;border:none;color:#b8b6b4;padding:6px 14px;border-radius:3px;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-header:hover{color:#fff}
+.btn-header.primary{background:linear-gradient(135deg,#47bfff,#1a9fff);color:#fff;font-weight:600}
+.btn-header.primary:hover{background:linear-gradient(135deg,#6fcfff,#47bfff)}
 
 /* Login page */
-.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-.login-card{background:#1a1a2e;border:1px solid #2a2a3a;border-radius:20px;padding:48px 40px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
-.login-card .logo-big{font-size:48px;margin-bottom:16px;display:block;color:#7c6ff7}
-.login-card h1{font-size:24px;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,#7c6ff7,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.login-card p{font-size:14px;color:#888;margin-bottom:32px}
-.login-card input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #2a2a3a;background:#12121e;color:#e0e0e0;font-size:15px;margin-bottom:12px;outline:none;transition:border 0.2s}
-.login-card input:focus{border-color:#7c6ff7}
-.login-card input::placeholder{color:#555}
-.btn-login{width:100%;padding:14px;border-radius:12px;border:none;background:linear-gradient(135deg,#7c6ff7,#6c5ce7);color:#fff;font-size:16px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px}
-.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,111,247,0.4)}
-.login-error{color:#ff6b6b;font-size:13px;margin-top:12px;display:none}
-.login-hint{color:#666;font-size:12px;margin-top:20px}
+.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;background:linear-gradient(135deg,#1b2838,#2a475e)}
+.login-card{background:#1e2837;border:1px solid #2a3f5f;border-radius:4px;padding:48px 40px;max-width:400px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.5)}
+.login-card .logo-big{font-size:48px;margin-bottom:16px;display:block;color:#67c1f5}
+.login-card h1{font-size:22px;font-weight:800;margin-bottom:8px;color:#fff}
+.login-card p{font-size:13px;color:#8f98a0;margin-bottom:28px}
+.login-card input{width:100%;padding:12px 14px;border-radius:3px;border:1px solid #2a3f5f;background:#32435a;color:#c6d4df;font-size:14px;margin-bottom:10px;outline:none;transition:border 0.2s}
+.login-card input:focus{border-color:#67c1f5}
+.login-card input::placeholder{color:#6b7d8e}
+.btn-login{width:100%;padding:12px;border-radius:3px;border:none;background:linear-gradient(135deg,#47bfff,#1a9fff);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;margin-top:8px;font-family:inherit}
+.btn-login:hover{background:linear-gradient(135deg,#6fcfff,#47bfff)}
+.login-error{color:#e74c3c;font-size:13px;margin-top:12px;display:none}
+.login-hint{color:#6b7d8e;font-size:12px;margin-top:16px}
 
-/* Hall */
-.hall{padding:100px 24px 40px;max-width:1000px;margin:0 auto}
-.hall h2{font-size:28px;font-weight:800;margin-bottom:8px}
-.hall .subtitle{color:#888;font-size:14px;margin-bottom:32px}
-.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.game-card{background:#1a1a2e;border:1px solid #2a2a3a;border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative}
-.game-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(124,111,247,0.2);border-color:#7c6ff7}
-.game-card.locked{opacity:0.6;cursor:not-allowed}
-.game-card.locked:hover{transform:none;box-shadow:none;border-color:#2a2a3a}
-.game-cover{width:100%;height:180px;background:#12121e;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.game-cover img{width:100%;height:100%;object-fit:cover}
-.game-cover .placeholder{font-size:48px;color:#333}
-.lock-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
-.lock-overlay i{font-size:32px;color:#666}
-.lock-overlay span{font-size:13px;color:#888}
-.game-info{padding:16px}
-.game-title{font-size:17px;font-weight:700;margin-bottom:4px}
-.game-desc{font-size:13px;color:#888;margin-bottom:12px}
-.game-tags{display:flex;gap:6px;flex-wrap:wrap}
-.game-tag{padding:3px 10px;border-radius:10px;font-size:11px;background:rgba(124,111,247,0.15);color:#a78bfa}
-.game-tag.lang{background:rgba(34,197,94,0.15);color:#4ade80}
+/* Main content */
+.main-content{padding:70px 0 0}
+
+/* Breadcrumb */
+.breadcrumb{padding:12px 24px;font-size:12px;color:#8f98a0;max-width:1200px;margin:0 auto}
+.breadcrumb a{color:#67c1f5;text-decoration:none}
+.breadcrumb a:hover{text-decoration:underline}
+
+/* Game Detail - Steam style */
+.game-detail{max-width:1200px;margin:0 auto;padding:0 24px 40px}
+.game-detail-title{font-size:26px;font-weight:700;color:#fff;margin-bottom:16px}
+
+.game-detail-top{display:grid;grid-template-columns:1fr 340px;gap:20px;margin-bottom:32px}
+
+/* Left: Hero image + thumbnails */
+.hero-section{position:relative}
+.hero-main{width:100%;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#000;cursor:pointer}
+.hero-main img{width:100%;height:100%;object-fit:cover;transition:opacity 0.3s}
+.hero-thumbs{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:4px}
+.hero-thumb{width:120px;height:68px;border-radius:3px;overflow:hidden;cursor:pointer;border:2px solid transparent;flex-shrink:0;transition:border-color 0.2s}
+.hero-thumb:hover,.hero-thumb.active{border-color:#67c1f5}
+.hero-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* Right: Game info panel */
+.info-panel{background:#0a1a2a;border-radius:4px;overflow:hidden}
+.info-panel-cover{width:100%;height:180px;overflow:hidden}
+.info-panel-cover img{width:100%;height:100%;object-fit:cover}
+.info-panel-body{padding:16px}
+.info-panel-desc{font-size:13px;color:#8f98a0;line-height:1.7;margin-bottom:16px}
+.info-meta{font-size:12px;color:#8f98a0;line-height:2}
+.info-meta .label{color:#556772}
+.info-meta a{color:#67c1f5;text-decoration:none}
+.info-meta a:hover{text-decoration:underline}
+.info-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.info-tag{padding:3px 10px;border-radius:3px;font-size:11px;background:rgba(103,193,245,0.15);color:#67c1f5;cursor:pointer;transition:background 0.2s}
+.info-tag:hover{background:rgba(103,193,245,0.3)}
+.info-tag.lang{background:rgba(78,205,139,0.15);color:#4ecd8b}
+
+/* Play button */
+.play-section{margin:16px 0;padding:16px;background:#0a1a2a;border-radius:4px;display:flex;align-items:center;justify-content:space-between}
+.play-price{font-size:13px;color:#8f98a0}
+.play-price .free{color:#a4d007;font-weight:700;font-size:15px}
+.btn-play{padding:10px 32px;border-radius:3px;border:none;background:linear-gradient(135deg,#4ecd8b,#2ea85d);color:#fff;font-size:15px;font-weight:700;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-play:hover{background:linear-gradient(135deg,#6fdfa4,#4ecd8b);transform:translateY(-1px)}
+
+/* About section */
+.about-section{margin-bottom:32px}
+.section-title{font-size:18px;font-weight:700;color:#fff;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #2a3f5f}
+.about-content{background:#0a1a2a;border-radius:4px;padding:24px}
+.about-content h3{font-size:15px;color:#67c1f5;margin:20px 0 8px}
+.about-content h3:first-child{margin-top:0}
+.about-content p{font-size:13px;color:#8f98a0;line-height:1.8;margin-bottom:8px}
+.about-content .mode-label{display:inline-block;background:#2a475e;color:#67c1f5;padding:2px 10px;border-radius:3px;font-size:12px;font-weight:600;margin-bottom:6px}
+.about-screenshots{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.about-screenshots img{width:100%;border-radius:4px;cursor:pointer;transition:transform 0.2s}
+.about-screenshots img:hover{transform:scale(1.02)}
+
+/* Game list section */
+.games-section{margin-bottom:32px}
+.game-filter{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.filter-btn{padding:6px 16px;border-radius:3px;border:1px solid #2a3f5f;background:transparent;color:#8f98a0;font-size:13px;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.filter-btn:hover,.filter-btn.active{background:#2a475e;color:#fff;border-color:#67c1f5}
+.game-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.game-card{background:#1e2837;border-radius:4px;overflow:hidden;cursor:pointer;transition:all 0.3s;position:relative}
+.game-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.4)}
+.game-card.locked{opacity:0.5;cursor:not-allowed}
+.game-card.locked:hover{transform:none;box-shadow:none}
+.game-card-cover{width:100%;height:160px;background:#0a1a2a;overflow:hidden;position:relative}
+.game-card-cover img{width:100%;height:100%;object-fit:cover}
+.game-card-cover .placeholder{display:flex;align-items:center;justify-content:center;height:100%;font-size:40px;color:#2a3f5f}
+.lock-overlay{position:absolute;inset:0;background:rgba(0,0,0,0.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.lock-overlay i{font-size:28px;color:#556772}
+.lock-overlay span{font-size:12px;color:#8f98a0}
+.game-card-info{padding:14px}
+.game-card-title{font-size:15px;font-weight:700;color:#c6d4df;margin-bottom:4px}
+.game-card-desc{font-size:12px;color:#8f98a0;margin-bottom:10px;line-height:1.5}
+.game-card-tags{display:flex;gap:4px;flex-wrap:wrap}
+.game-card-tag{padding:2px 8px;border-radius:3px;font-size:10px;background:rgba(103,193,245,0.12);color:#67c1f5}
+.game-card-tag.lang{background:rgba(78,205,139,0.12);color:#4ecd8b}
+
+/* Pricing section - Steam/Strikingly style */
+.pricing-section{margin-bottom:40px}
+.pricing-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:4px;overflow:hidden}
+.pricing-card{background:#1e2837;border:1px solid #2a3f5f;padding:0;display:flex;flex-direction:column;position:relative}
+.pricing-card.featured{border-color:#67c1f5;z-index:1}
+.pricing-card.featured .pricing-header{background:linear-gradient(135deg,#47bfff,#1a9fff)}
+.pricing-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:#47bfff;color:#fff;font-size:11px;font-weight:700;padding:3px 14px;border-radius:0 0 6px 6px}
+.pricing-header{background:#2a475e;padding:24px 16px;text-align:center}
+.pricing-header h3{font-size:18px;font-weight:700;color:#fff;margin-bottom:8px}
+.pricing-price{font-size:36px;font-weight:800;color:#fff}
+.pricing-price .currency{font-size:16px;vertical-align:super}
+.pricing-price .period{font-size:13px;font-weight:400;color:rgba(255,255,255,0.7)}
+.pricing-subtitle{font-size:12px;color:rgba(255,255,255,0.6);margin-top:6px}
+.pricing-body{padding:20px 16px;flex:1}
+.pricing-features{list-style:none;padding:0}
+.pricing-features li{font-size:13px;color:#8f98a0;padding:8px 0;border-bottom:1px solid rgba(42,63,95,0.5);display:flex;align-items:center;gap:8px}
+.pricing-features li:last-child{border-bottom:none}
+.pricing-features li i{font-size:14px;color:#4ecd8b;flex-shrink:0}
+.pricing-features li.disabled{color:#556772}
+.pricing-features li.disabled i{color:#556772}
+.pricing-footer{padding:16px;text-align:center}
+.btn-pricing{width:100%;padding:10px;border-radius:3px;border:none;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:inherit}
+.btn-pricing.primary{background:linear-gradient(135deg,#47bfff,#1a9fff);color:#fff}
+.btn-pricing.primary:hover{background:linear-gradient(135deg,#6fcfff,#47bfff)}
+.btn-pricing.secondary{background:#2a475e;color:#c6d4df}
+.btn-pricing.secondary:hover{background:#3d5a7a}
+.btn-pricing.green{background:linear-gradient(135deg,#4ecd8b,#2ea85d);color:#fff}
+.btn-pricing.green:hover{background:linear-gradient(135deg,#6fdfa4,#4ecd8b)}
 
 /* Game page */
-.game-page{padding:80px 0 0;height:100vh;display:flex;flex-direction:column}
-.game-header{display:flex;align-items:center;gap:12px;padding:12px 24px;background:#1a1a2e;border-bottom:1px solid #2a2a3a}
-.btn-back{background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;padding:4px}
-.btn-back:hover{color:#7c6ff7}
-.game-header .title{font-size:16px;font-weight:700}
+.game-page{padding:60px 0 0;height:100vh;display:flex;flex-direction:column}
+.game-bar{display:flex;align-items:center;gap:12px;padding:10px 24px;background:#171a21;border-bottom:1px solid #2a3f5f}
+.btn-back{background:none;border:none;color:#8f98a0;font-size:18px;cursor:pointer;padding:4px}
+.btn-back:hover{color:#67c1f5}
+.game-bar .title{font-size:14px;font-weight:700;color:#c6d4df}
 .game-frame{flex:1;width:100%;border:none;background:#000}
 
-/* Landing overlay (not logged in) */
-.landing-overlay{position:fixed;inset:0;background:rgba(15,15,26,0.95);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;text-align:center;padding:20px}
-.landing-overlay h1{font-size:32px;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,#7c6ff7,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.landing-overlay p{color:#888;font-size:16px;margin-bottom:32px;max-width:500px}
-.landing-overlay .btn-login{width:auto;padding:14px 48px}
+/* Footer */
+.footer{background:#171a21;padding:32px 24px;text-align:center;font-size:12px;color:#556772;border-top:1px solid #2a3f5f}
+.footer a{color:#67c1f5;text-decoration:none}
 
 /* Responsive */
+@media(max-width:900px){
+  .game-detail-top{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:repeat(2,1fr)}
+  .about-screenshots{grid-template-columns:1fr}
+}
 @media(max-width:600px){
-  .header{padding:12px 16px}
-  .hall{padding:80px 16px 24px}
-  .login-card{padding:32px 24px}
-  .game-grid{grid-template-columns:1fr}
+  .header{padding:10px 16px}
+  .header .nav-links{display:none}
+  .game-detail{padding:0 16px 24px}
+  .breadcrumb{padding:10px 16px}
+  .pricing-grid{grid-template-columns:1fr}
+  .game-list{grid-template-columns:1fr}
+  .hero-thumb{width:90px;height:50px}
 }
 
-/* Utility */
 .hidden{display:none !important}
 </style>
 </head>
@@ -88,14 +186,19 @@ body{font-family:'Noto Sans TC',sans-serif;background:#0f0f1a;color:#e0e0e0;min-
 
 <!-- Header -->
 <div class="header" id="header">
-  <div class="logo"><i class="icon-gamepad-2"></i> RPG 語言學習平台</div>
+  <div class="logo"><i class="icon-gamepad-2"></i> RPG 語言學習</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="scrollTo('.games-section')">遊戲商店</button>
+    <button class="nav-link" onclick="scrollTo('.pricing-section')">會員方案</button>
+    <button class="nav-link" onclick="scrollTo('.about-section')">關於平台</button>
+  </div>
   <div class="user-info" id="userInfo" style="display:none">
     <span class="user-badge badge-free" id="userBadge">免費版</span>
     <span class="user-name" id="userName"></span>
-    <button class="btn-logout" onclick="logout()">登出</button>
+    <button class="btn-header" onclick="logout()">登出</button>
   </div>
   <div id="loginNav">
-    <button class="btn-logout" onclick="showLogin()" style="border-color:#7c6ff7;color:#7c6ff7">登入</button>
+    <button class="btn-header primary" onclick="showLogin()">登入</button>
   </div>
 </div>
 
@@ -113,61 +216,292 @@ body{font-family:'Noto Sans TC',sans-serif;background:#0f0f1a;color:#e0e0e0;min-
   </div>
 </div>
 
-<!-- Game Hall -->
-<div class="hall hidden" id="hallPage">
-  <h2>遊戲大廳</h2>
-  <div class="subtitle">選擇一款遊戲開始學習</div>
-  <div class="game-grid">
-    <div class="game-card" onclick="playGame()">
-      <div class="game-cover"><img src="game/icon/icon.png" alt="肝帝學英文" onerror="this.style.display='none';this.parentNode.innerHTML='<div class=placeholder><i class=icon-swords></i></div>'"></div>
-      <div class="game-info">
-        <div class="game-title">肝帝學英文 A版</div>
-        <div class="game-desc">轉生異世界，打怪背英文！在冒險中自然記住單字</div>
-        <div class="game-tags">
-          <span class="game-tag lang">英文</span>
-          <span class="game-tag">RPG</span>
-          <span class="game-tag">初級~中級</span>
+<!-- Hall Page (Steam-style) -->
+<div class="main-content hidden" id="hallPage">
+
+  <!-- Breadcrumb -->
+  <div class="breadcrumb">
+    <a href="#" onclick="event.preventDefault()">所有遊戲</a> &gt;
+    <a href="#" onclick="event.preventDefault()">冒險 遊戲</a> &gt;
+    RPG 語言學習平台
+  </div>
+
+  <div class="game-detail">
+
+    <!-- Game Title -->
+    <div class="game-detail-title">我獨自升級英文(1) — 肝帝學英文</div>
+
+    <!-- Top: Hero + Info Panel -->
+    <div class="game-detail-top">
+      <!-- Left: Hero -->
+      <div class="hero-section">
+        <div class="hero-main" onclick="playGame()">
+          <img id="heroImg" src="game/img/titles1/title-s1.png" alt="遊戲截圖" onerror="this.src='game/icon/icon.png'">
+        </div>
+        <div class="hero-thumbs" id="heroThumbs">
+          <div class="hero-thumb active" onclick="setHero(0)"><img src="game/img/titles1/title-s1.png" alt="截圖1" onerror="this.parentNode.style.display='none'"></div>
+          <div class="hero-thumb" onclick="setHero(1)"><img src="game/img/titles2/tower.png" alt="截圖2" onerror="this.parentNode.style.display='none'"></div>
+          <div class="hero-thumb" onclick="setHero(2)"><img src="game/img/battlebacks1/Cobblestones5.png" alt="截圖3" onerror="this.parentNode.style.display='none'"></div>
+          <div class="hero-thumb" onclick="setHero(3)"><img src="game/img/parallaxes/BlueSky.png" alt="截圖4" onerror="this.parentNode.style.display='none'"></div>
+          <div class="hero-thumb" onclick="setHero(4)"><img src="game/img/battlebacks1/GrassMaze.png" alt="截圖5" onerror="this.parentNode.style.display='none'"></div>
+        </div>
+      </div>
+
+      <!-- Right: Info Panel -->
+      <div class="info-panel">
+        <div class="info-panel-cover">
+          <img src="game/icon/icon.png" alt="遊戲封面" onerror="this.style.display='none'">
+        </div>
+        <div class="info-panel-body">
+          <p class="info-panel-desc">
+            遊戲包含了兩種有趣的玩法，第一季劇情模式及第二季地產建設模式，讓學英文不再是為了"考試"，是為了自己，也是為了拯救世界！全新1200個中階英文單字，玩法與《轉生打怪學英文》相同，悄悄改變人生。
+          </p>
+          <div class="info-meta">
+            <div><span class="label">所有評論：</span> 無使用者評論</div>
+            <div><span class="label">發行日期：</span> 2025 年 12 月 31 日</div>
+            <div><span class="label">開發人員：</span> <a href="#">愛上補習班</a></div>
+            <div><span class="label">發行商：</span> <a href="#">愛上補習班</a></div>
+          </div>
+          <div class="info-tags">
+            <span class="info-tag lang">英文</span>
+            <span class="info-tag">冒險</span>
+            <span class="info-tag">角色扮演</span>
+            <span class="info-tag">奇幻</span>
+            <span class="info-tag">開放世界</span>
+            <span class="info-tag">RPG</span>
+          </div>
         </div>
       </div>
     </div>
-    <div class="game-card locked">
-      <div class="game-cover">
-        <div class="placeholder"><i class="icon-book-open"></i></div>
-        <div class="lock-overlay"><i class="icon-lock"></i><span>升級至高級版解鎖</span></div>
+
+    <!-- Play button bar -->
+    <div class="play-section">
+      <div class="play-price">
+        <span class="free">免費遊玩</span> — 一般會員即可體驗
       </div>
-      <div class="game-info">
-        <div class="game-title">日語物語</div>
-        <div class="game-desc">穿越到日本戰國時代，用日語與 NPC 對話完成任務</div>
-        <div class="game-tags">
-          <span class="game-tag lang">日文</span>
-          <span class="game-tag">RPG</span>
-          <span class="game-tag">初級</span>
+      <button class="btn-play" onclick="playGame()"><i class="icon-play" style="font-size:14px"></i> 開始遊戲</button>
+    </div>
+
+    <!-- About this game -->
+    <div class="about-section">
+      <div class="section-title">關於此遊戲</div>
+      <div class="about-content">
+        <p>=== 一套遊戲三種玩法 ===</p>
+
+        <h3><span class="mode-label">S1 劇情冒險模式</span></h3>
+        <p>以傳統RPG遊戲的方式冒險、打怪、闖關救人，如果遇到過不去的小關卡就查字典，當然，闖關時找朋友或同學一起來腦力激盪會更有趣。適合一邊玩一邊學習。</p>
+
+        <h3><span class="mode-label">S2 地產建設模式</span></h3>
+        <p>相同的世界故事線，幾百年後，魔王不甘平凡，開始起了炒地皮的壞心思。於是一場勇者 VS 魔王相互搶錢的之爭就此展開。適合一邊複習，同時建設城市遊玩。</p>
+
+        <h3><span class="mode-label">S3 異世界闖關模式</span></h3>
+        <p>超過80張全新美國全新場景，全新1200個中階英文單字，來挑戰吧！</p>
+
+        <div class="about-screenshots">
+          <img src="game/img/battlebacks1/Cobblestones5.png" alt="遊戲截圖" onerror="this.style.display='none'">
+          <img src="game/img/battlebacks1/GrassMaze.png" alt="遊戲截圖" onerror="this.style.display='none'">
         </div>
       </div>
     </div>
-    <div class="game-card locked">
-      <div class="game-cover">
-        <div class="placeholder"><i class="icon-music"></i></div>
-        <div class="lock-overlay"><i class="icon-lock"></i><span>即將推出</span></div>
+
+    <!-- Game Store -->
+    <div class="games-section">
+      <div class="section-title">遊戲商店</div>
+      <div class="game-filter">
+        <button class="filter-btn active" onclick="filterGames('all',this)">全部</button>
+        <button class="filter-btn" onclick="filterGames('en',this)">英文</button>
+        <button class="filter-btn" onclick="filterGames('jp',this)">日文</button>
+        <button class="filter-btn" onclick="filterGames('kr',this)">韓文</button>
       </div>
-      <div class="game-info">
-        <div class="game-title">韓語偶像養成</div>
-        <div class="game-desc">成為 K-POP 練習生，用韓語通過考核出道</div>
-        <div class="game-tags">
-          <span class="game-tag lang">韓文</span>
-          <span class="game-tag">養成</span>
-          <span class="game-tag">初級</span>
+      <div class="game-list">
+        <!-- English Games -->
+        <div class="game-card" data-lang="en" onclick="playGame()">
+          <div class="game-card-cover"><img src="game/icon/icon.png" alt="肝帝學英文"></div>
+          <div class="game-card-info">
+            <div class="game-card-title">肝帝學英文 — 初級</div>
+            <div class="game-card-desc">轉生異世界，打怪背英文！1200個基礎單字</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">英文</span><span class="game-card-tag">初級</span><span class="game-card-tag">免費</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="en">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-swords"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>月費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">我獨自升級英文(1) — 中級</div>
+            <div class="game-card-desc">地產建設 + 劇情冒險，1200個中階單字</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">英文</span><span class="game-card-tag">中級</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="en">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-crown"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>年費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">英文王者之路 — 高級</div>
+            <div class="game-card-desc">異世界闖關，1500個進階單字 + 商業英文</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">英文</span><span class="game-card-tag">高級</span></div>
+          </div>
+        </div>
+        <!-- Japanese Games -->
+        <div class="game-card locked" data-lang="jp">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-book-open"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>月費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">日語物語 — N5</div>
+            <div class="game-card-desc">穿越日本戰國時代，用日語與NPC對話完成任務</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">日文</span><span class="game-card-tag">N5</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="jp">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-castle"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>年費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">忍者日文道 — N4~N3</div>
+            <div class="game-card-desc">成為忍者學院的學生，用日文完成忍術考試</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">日文</span><span class="game-card-tag">N4~N3</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="jp">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-star"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>年費B</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">東京冒險記 — N2~N1</div>
+            <div class="game-card-desc">在現代東京生活，商務日文 + 敬語實戰</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">日文</span><span class="game-card-tag">N2~N1</span></div>
+          </div>
+        </div>
+        <!-- Korean Games -->
+        <div class="game-card locked" data-lang="kr">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-music"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>月費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">韓語偶像養成 — TOPIK 1~2</div>
+            <div class="game-card-desc">成為K-POP練習生，用韓語通過考核出道</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">韓文</span><span class="game-card-tag">TOPIK 1~2</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="kr">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-heart"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>年費會員</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">首爾戀愛物語 — TOPIK 3~4</div>
+            <div class="game-card-desc">韓國校園戀愛冒險，對話式學習中級韓文</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">韓文</span><span class="game-card-tag">TOPIK 3~4</span></div>
+          </div>
+        </div>
+        <div class="game-card locked" data-lang="kr">
+          <div class="game-card-cover"><div class="placeholder"><i class="icon-briefcase"></i></div><div class="lock-overlay"><i class="icon-lock"></i><span>年費B</span></div></div>
+          <div class="game-card-info">
+            <div class="game-card-title">韓國職場生存記 — TOPIK 5~6</div>
+            <div class="game-card-desc">在韓國企業上班，商務韓文 + 職場文化</div>
+            <div class="game-card-tags"><span class="game-card-tag lang">韓文</span><span class="game-card-tag">TOPIK 5~6</span></div>
+          </div>
         </div>
       </div>
     </div>
+
+    <!-- Pricing -->
+    <div class="pricing-section">
+      <div class="section-title">會員方案</div>
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>一般會員</h3>
+            <div class="pricing-price"><span class="currency">US$</span>0<span class="period">/月</span></div>
+            <div class="pricing-subtitle">免費註冊</div>
+          </div>
+          <div class="pricing-body">
+            <ul class="pricing-features">
+              <li><i class="icon-check"></i> 指定免費遊戲</li>
+              <li><i class="icon-check"></i> 基本學習進度</li>
+              <li><i class="icon-check"></i> 攻略 PDF 預覽</li>
+              <li class="disabled"><i class="icon-x"></i> 自選遊戲</li>
+              <li class="disabled"><i class="icon-x"></i> 音樂學英文</li>
+              <li class="disabled"><i class="icon-x"></i> 新遊戲搶先玩</li>
+              <li class="disabled"><i class="icon-x"></i> 攻略 PDF 下載</li>
+            </ul>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn-pricing secondary">目前方案</button>
+          </div>
+        </div>
+        <!-- Monthly -->
+        <div class="pricing-card">
+          <div class="pricing-header">
+            <h3>月費會員</h3>
+            <div class="pricing-price"><span class="currency">US$</span>5<span class="period">/月</span></div>
+            <div class="pricing-subtitle">按月訂閱，隨時取消</div>
+          </div>
+          <div class="pricing-body">
+            <ul class="pricing-features">
+              <li><i class="icon-check"></i> 所有免費遊戲</li>
+              <li><i class="icon-check"></i> <strong>自選 2 款</strong>付費遊戲</li>
+              <li><i class="icon-check"></i> 攻略 PDF 下載</li>
+              <li><i class="icon-check"></i> 學習進度追蹤</li>
+              <li class="disabled"><i class="icon-x"></i> 音樂學英文</li>
+              <li class="disabled"><i class="icon-x"></i> 新遊戲搶先玩</li>
+              <li class="disabled"><i class="icon-x"></i> 遊戲更新內容</li>
+            </ul>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn-pricing primary">升級月費會員</button>
+          </div>
+        </div>
+        <!-- Annual A -->
+        <div class="pricing-card featured">
+          <div class="pricing-badge">最暢銷</div>
+          <div class="pricing-header">
+            <h3>年費會員 A</h3>
+            <div class="pricing-price"><span class="currency">US$</span>10<span class="period">/月</span></div>
+            <div class="pricing-subtitle">年繳 $120 USD，省更多</div>
+          </div>
+          <div class="pricing-body">
+            <ul class="pricing-features">
+              <li><i class="icon-check"></i> 所有免費遊戲</li>
+              <li><i class="icon-check"></i> <strong>英日韓各 3 款</strong>（6+ 遊戲）</li>
+              <li><i class="icon-check"></i> 攻略 PDF 下載</li>
+              <li><i class="icon-check"></i> 學習進度追蹤</li>
+              <li><i class="icon-check"></i> 優先客服支援</li>
+              <li class="disabled"><i class="icon-x"></i> 音樂學英文</li>
+              <li class="disabled"><i class="icon-x"></i> 新遊戲搶先玩</li>
+            </ul>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn-pricing primary">升級年費 A</button>
+          </div>
+        </div>
+        <!-- Annual B -->
+        <div class="pricing-card">
+          <div class="pricing-header" style="background:linear-gradient(135deg,#4ecd8b,#2ea85d)">
+            <h3>年費會員 B</h3>
+            <div class="pricing-price"><span class="currency">US$</span>15<span class="period">/月</span></div>
+            <div class="pricing-subtitle">年繳 $180 USD，完整體驗</div>
+          </div>
+          <div class="pricing-body">
+            <ul class="pricing-features">
+              <li><i class="icon-check"></i> <strong>全部 12+ 款遊戲</strong></li>
+              <li><i class="icon-check"></i> 英日韓各 9 款遊戲</li>
+              <li><i class="icon-check"></i> <strong>音樂學英文 240 首</strong></li>
+              <li><i class="icon-check"></i> 2,400 個進階單字</li>
+              <li><i class="icon-check"></i> 新遊戲自動解鎖</li>
+              <li><i class="icon-check"></i> 舊遊戲更新內容</li>
+              <li><i class="icon-check"></i> VIP 客服</li>
+            </ul>
+          </div>
+          <div class="pricing-footer">
+            <button class="btn-pricing green">升級年費 B</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    &copy; 2025 RPG 語言學習平台 — <a href="#">愛上補習班</a> |
+    <a href="#">服務條款</a> | <a href="#">隱私權政策</a>
   </div>
 </div>
 
 <!-- Game Page -->
 <div class="game-page hidden" id="gamePage">
-  <div class="game-header">
+  <div class="game-bar">
     <button class="btn-back" onclick="backToHall()"><i class="icon-arrow-left"></i></button>
-    <div class="title">肝帝學英文 A版</div>
+    <div class="title">肝帝學英文 — 我獨自升級英文(1)</div>
   </div>
   <iframe class="game-frame" id="gameFrame" src=""></iframe>
 </div>
@@ -175,6 +509,11 @@ body{font-family:'Noto Sans TC',sans-serif;background:#0f0f1a;color:#e0e0e0;min-
 <script>
 const VALID_USER = 'test';
 const VALID_PASS = 'test';
+
+const heroImages = [];
+document.querySelectorAll('.hero-thumb img').forEach(img => {
+  if(img.naturalWidth > 0 || img.complete) heroImages.push(img.src);
+});
 
 function isLoggedIn() { return localStorage.getItem('rpg_logged_in') === 'true'; }
 
@@ -184,6 +523,13 @@ function init() {
   } else {
     showLogin();
   }
+  // Collect hero images after load
+  setTimeout(() => {
+    heroImages.length = 0;
+    document.querySelectorAll('.hero-thumb img').forEach(img => {
+      if(img.offsetParent !== null) heroImages.push(img.src);
+    });
+  }, 1000);
 }
 
 function showLogin() {
@@ -200,7 +546,7 @@ function showHall() {
   document.getElementById('gamePage').classList.add('hidden');
   document.getElementById('userInfo').style.display = 'flex';
   document.getElementById('loginNav').style.display = 'none';
-  document.getElementById('userName').textContent = '歡迎, test';
+  document.getElementById('userName').textContent = 'test';
   document.getElementById('gameFrame').src = '';
 }
 
@@ -232,7 +578,37 @@ function backToHall() {
   showHall();
 }
 
-// Enter key login
+function setHero(idx) {
+  const thumbs = document.querySelectorAll('.hero-thumb');
+  const imgs = [];
+  thumbs.forEach(t => {
+    const img = t.querySelector('img');
+    if(img && t.offsetParent !== null) imgs.push(img.src);
+  });
+  if(imgs[idx]) {
+    document.getElementById('heroImg').src = imgs[idx];
+    thumbs.forEach(t => t.classList.remove('active'));
+    thumbs[idx].classList.add('active');
+  }
+}
+
+function filterGames(lang, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.game-card').forEach(card => {
+    if(lang === 'all' || card.dataset.lang === lang) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+function scrollTo(selector) {
+  const el = document.querySelector(selector);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && !document.getElementById('loginPage').classList.contains('hidden')) {
     doLogin();
